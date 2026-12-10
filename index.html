@@ -1,150 +1,334 @@
-# Rahmaniyya-Olavilam-<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#075b3b">
-<title>Mahallu Digital | Demo</title>
+<title>Mahallu | Management Portal</title>
+
 <style>
-:root{--green:#075b3b;--green2:#0b7650;--mint:#eaf5ee;--ink:#173b2c;--muted:#718078;--bg:#f3f7f4;--line:#e4ece6;--gold:#c18b36;--white:#fff;--red:#b94b45}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#064b32;color:#fff;padding:24px 16px;display:flex;flex-direction:column;flex-shrink:0}
-.brand{display:flex;gap:12px;align-items:center;padding:0 8px 25px;border-bottom:1px solid #ffffff25}.brand-icon{width:42px;height:42px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:15px;letter-spacing:.7px}.brand small{color:#c5e2d2;font-size:10px;letter-spacing:1.3px}
-.nav-label{font-size:10px;color:#a8cbbb;letter-spacing:1.5px;margin:25px 10px 10px}.nav button{width:100%;border:0;background:transparent;color:#d8ebe1;padding:12px 13px;text-align:left;border-radius:10px;margin:2px 0;font-size:13px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff1b;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;padding:15px 10px 0;color:#b7d4c5;font-size:11px;line-height:1.6}
-.main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:15px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:700;font-size:12px}
-.content{max-width:1280px;margin:auto;padding:30px 32px 50px}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.welcome h1{margin:0 0 7px;font-size:25px;color:#123e2b}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-pill{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-size:12px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:35px;height:35px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:17px}.stat strong{display:block;font-size:25px;margin:12px 0 5px;color:#153d2c}.stat small{font-size:11px;color:var(--muted)}.stat small b{color:var(--green)}
-.grid-main{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel{padding:20px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel h2{font-size:15px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:#fff;font-size:12px;font-weight:600}.btn:hover{background:var(--green2)}.btn.light{background:var(--mint);color:var(--green)}.btn.outline{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.small{padding:8px 10px;font-size:11px}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{border:1px solid var(--line);border-radius:11px;padding:14px 12px;background:#fff;text-align:left;color:var(--ink)}.quick:hover{border-color:#9acbb0;background:#fbfefc}.quick span{font-size:20px;display:block;margin-bottom:9px}.quick b{font-size:12px;display:block}.quick small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-.announcement{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.announcement:last-child{border:0;padding-bottom:0}.ann-icon{width:34px;height:34px;border-radius:10px;background:#fff5e7;display:grid;place-items:center;flex-shrink:0}.announcement b{font-size:12px}.announcement p{font-size:11px;color:var(--muted);margin:5px 0}.tag{font-size:9px;border-radius:20px;padding:4px 7px;background:#fff1e8;color:#a75b25;display:inline-block}.tag.green{background:var(--mint);color:var(--green)}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:490px}th{text-align:left;color:var(--muted);font-size:10px;font-weight:600;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #edf1ee;font-size:11px}tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:9px}.initial{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:10px;font-weight:700}.status{padding:5px 8px;border-radius:20px;font-size:9px}.paid{background:#eaf6ee;color:#167044}.pending{background:#fff3e4;color:#a66b1d}
-.page{display:none}.page.active{display:block}.page-title{margin:0 0 5px;font-size:23px}.page-desc{color:var(--muted);font-size:12px;margin:0 0 22px}.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap}.search{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;min-width:220px;font-size:12px;outline:none}.empty-note{padding:28px;text-align:center;color:var(--muted);font-size:12px}
-.modal-bg{display:none;position:fixed;inset:0;background:#09291dcc;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:16px;padding:23px;width:min(470px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 6px;font-size:18px}.modal p{margin:0 0 18px;color:var(--muted);font-size:11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#53665b}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;outline:none;width:100%}.field textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-.notice{background:#fff8e9;border:1px solid #f0dfbd;color:#795b25;border-radius:10px;padding:12px;font-size:11px;line-height:1.5;margin-bottom:18px}
+:root {
+  --green:#075b3d;
+  --green2:#0c7650;
+  --bg:#f5f7f6;
+  --text:#202d27;
+  --muted:#829087;
+  --border:#e9eeeb;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;background:#06432f;color:white;
+  padding:25px 16px;flex-shrink:0;
+}
+.brand{padding:5px 10px 30px;border-bottom:1px solid #ffffff20}
+.brand h2{font-size:20px;letter-spacing:.3px}
+.brand p{font-size:11px;color:#c3d9ce;margin-top:7px}
+.menu-title{
+  font-size:10px;color:#a4c5b4;
+  margin:28px 10px 12px;letter-spacing:1.3px
+}
+.nav a{
+  display:block;text-decoration:none;color:#d6e6de;
+  padding:13px 12px;margin:4px 0;border-radius:7px;
+  font-size:13px;cursor:pointer
+}
+.nav a.active,.nav a:hover{background:#ffffff20;color:white}
+.main{flex:1;min-width:0}
+.topbar{
+  background:white;padding:17px 30px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border)
+}
+.topbar h3{font-size:16px}
+.topbar p{font-size:11px;color:var(--muted);margin-top:4px}
+.profile{display:flex;align-items:center;gap:10px;font-size:12px}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:#e1f0e8;color:var(--green);
+  display:grid;place-items:center;font-weight:bold
+}
+.content{padding:28px 30px;max-width:1400px;margin:auto}
+.heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:25px
+}
+.heading h1{font-size:24px}
+.heading p{font-size:13px;color:var(--muted);margin-top:7px}
+.date{font-size:12px;color:var(--muted)}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-bottom:22px
+}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;padding:20px
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card-label{font-size:12px;color:#718078}
+.card-icon{
+  width:37px;height:37px;border-radius:9px;
+  background:#eaf5ef;color:var(--green);
+  display:grid;place-items:center;font-size:17px
+}
+.number{font-size:27px;font-weight:700;margin:17px 0 8px}
+.note{font-size:11px;color:#849087}
+.positive{color:#168253;font-weight:600}
+.grid{
+  display:grid;grid-template-columns:1.5fr 1fr;
+  gap:18px;margin-bottom:20px
+}
+.panel{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;padding:21px;min-width:0
+}
+.panel-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:20px;gap:10px
+}
+.panel h3{font-size:15px}
+.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}
+select{
+  border:1px solid var(--border);padding:8px;
+  border-radius:6px;color:#53635a;background:white
+}
+.chart{
+  height:180px;display:flex;align-items:end;
+  justify-content:space-around;gap:12px;
+  border-bottom:1px solid var(--border);
+  padding:0 8px
+}
+.bar-wrap{height:100%;display:flex;flex:1;align-items:center;justify-content:end;flex-direction:column;gap:8px}
+.bar{
+  width:65%;max-width:42px;border-radius:5px 5px 0 0;
+  background:#0c7650;min-height:5px
+}
+.bar-label{font-size:10px;color:var(--muted);padding-bottom:8px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.action{
+  padding:16px 10px;border:1px solid var(--border);
+  border-radius:8px;background:#fff;text-align:left;
+  color:var(--text);font-size:12px;cursor:pointer
+}
+.action:hover{border-color:var(--green);background:#f5faf7}
+.action span{display:block;color:var(--green);font-size:19px;margin-bottom:9px}
+table{width:100%;border-collapse:collapse;min-width:510px}
+th{text-align:left;font-size:10px;color:#859188;font-weight:600}
+td{font-size:12px;padding:15px 8px;border-top:1px solid var(--border)}
+.status{padding:5px 9px;border-radius:20px;font-size:10px}
+.paid{background:#e8f5ed;color:#168253}
+.pending{background:#fff3df;color:#a76a12}
+.table-wrap{overflow-x:auto}
+.footer{padding:22px;text-align:center;font-size:11px;color:#9aa49e}
 .mobile-menu{display:none}
-@media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
-@media(max-width:650px){.sidebar{display:none}.topbar{height:60px;padding:0 17px}.mobile-menu{display:inline-block}.content{padding:22px 15px}.welcome{display:block}.date-pill{display:inline-block;margin-top:14px}.stats{gap:10px}.stat{padding:13px}.stat strong{font-size:21px}.quick-grid{grid-template-columns:repeat(2,1fr)}.top-actions .crumb{display:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:950px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .sidebar{width:65px;padding:20px 7px}
+ .brand{padding:5px 3px 25px}
+ .brand h2{font-size:11px}
+ .brand p,.menu-title,.nav .nav-text{display:none}
+ .nav a{text-align:center;padding:14px 3px;font-size:18px}
+ .topbar{padding:14px}
+ .content{padding:20px 13px}
+ .heading{align-items:flex-start;flex-direction:column}
+ .heading h1{font-size:21px}
+ .stats{gap:10px}
+ .card{padding:14px}
+ .number{font-size:22px}
+ .card-label{font-size:11px}
+ .profile .profile-name{display:none}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
+<div class="layout">
+
 <aside class="sidebar">
-  <div class="brand"><div class="brand-icon">☪</div><div><strong>MAHALLU DIGITAL</strong><small>COMMUNITY MANAGEMENT</small></div></div>
-  <div class="nav-label">MAIN MENU</div>
-  <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span> Dashboard</button>
-    <button data-page="households"><span class="ico">⌂</span> Household Database</button>
-    <button data-page="payments"><span class="ico">₹</span> Monthly Fees</button>
-    <button data-page="announcements"><span class="ico">◉</span> Announcements</button>
-    <button data-page="reports"><span class="ico">▤</span> Reports</button>
-  </nav>
-  <div class="nav-label">SYSTEM</div>
-  <nav class="nav"><button data-page="settings"><span class="ico">⚙</span> Settings</button></nav>
-  <div class="sidebar-foot">Demo version 1.0<br>For presentation only · Sample data</div>
-</aside>
-<main class="main">
-<header class="topbar">
-  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="mobileMenu">☰</button><span class="crumb">Mahallu / <b id="crumb">Dashboard</b></span></div>
-  <div class="top-actions"><span class="crumb">Administrator</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar">AD</div></div>
-</header>
-<div class="content">
-<section class="page active" id="dashboard">
-  <div class="welcome"><div><h1>Assalamu Alaikum!</h1><p>Welcome to your Mahallu administration dashboard.</p></div><div class="date-pill" id="today"></div></div>
-  <div class="notice"><b>DEMO PREVIEW:</b> All figures and household records shown here are fictional sample data. This version does not send WhatsApp messages or save records to a secure database.</div>
-  <div class="stats">
-    <div class="stat"><div class="stat-top">Total Houses <span class="stat-icon">⌂</span></div><strong id="houseCount">450</strong><small><b>Sample</b> registered households</small></div>
-    <div class="stat"><div class="stat-top">Total Members <span class="stat-icon">♙</span></div><strong>2,150</strong><small><b>Sample</b> family members</small></div>
-    <div class="stat"><div class="stat-top">Monthly Collection <span class="stat-icon">₹</span></div><strong>₹72,000</strong><small><b>Sample</b> collected this month</small></div>
-    <div class="stat"><div class="stat-top">Pending Payments <span class="stat-icon" style="background:#fff4e5;color:#b77b25">◷</span></div><strong>₹18,000</strong><small><b>Sample</b> outstanding amount</small></div>
+  <div class="brand">
+    <h2>MAHALLU</h2>
+    <p>DIGITAL MANAGEMENT PORTAL</p>
   </div>
-  <div class="grid-main">
+
+  <div class="menu-title">MAIN MENU</div>
+  <nav class="nav">
+    <a class="active">▦ <span class="nav-text"> Dashboard</span></a>
+    <a>⌂ <span class="nav-text"> Households</span></a>
+    <a>♙ <span class="nav-text"> Members</span></a>
+    <a>₹ <span class="nav-text"> Fee Collection</span></a>
+    <a>▤ <span class="nav-text"> Payment History</span></a>
+  </nav>
+
+  <div class="menu-title">MANAGEMENT</div>
+  <nav class="nav">
+    <a>◉ <span class="nav-text"> Announcements</span></a>
+    <a>▥ <span class="nav-text"> Reports</span></a>
+    <a>⚙ <span class="nav-text"> Settings</span></a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="topbar">
     <div>
-      <div class="panel"><div class="panel-head"><div><h2>Management Services</h2><div class="sub">Quick access to important modules</div></div></div>
-        <div class="quick-grid">
-          <button class="quick" data-go="households"><span>⌂</span><b>House Database</b><small>Manage household records</small></button>
-          <button class="quick" data-go="payments"><span>₹</span><b>Monthly Fees</b><small>Track payments and dues</small></button>
-          <button class="quick" data-go="announcements"><span>◉</span><b>WhatsApp Alerts</b><small>Prepare community notices</small></button>
-          <button class="quick" data-go="reports"><span>▤</span><b>Reports</b><small>View collection summaries</small></button>
-          <button class="quick" data-go="settings"><span>⚙</span><b>Settings</b><small>System preferences</small></button>
-          <button class="quick" id="addHouseQuick"><span>＋</span><b>Add Household</b><small>Register a new house</small></button>
+      <h3>Administration Portal</h3>
+      <p>Mahallu Management System</p>
+    </div>
+    <div class="profile">
+      <div class="avatar">A</div>
+      <div class="profile-name">
+        <strong>Administrator</strong>
+        <p>Management</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="heading">
+      <div>
+        <h1>Dashboard Overview</h1>
+        <p>Monitor your Mahallu activities and administration.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </div>
+
+    <section class="stats">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">Total Households</span>
+          <div class="card-icon">⌂</div>
+        </div>
+        <div class="number">250</div>
+        <div class="note"><span class="positive">Registered</span> households</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">Total Members</span>
+          <div class="card-icon">♙</div>
+        </div>
+        <div class="number">1,250</div>
+        <div class="note">Across all households</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">Monthly Collection</span>
+          <div class="card-icon">₹</div>
+        </div>
+        <div class="number">₹45,000</div>
+        <div class="note">Sample collection amount</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-label">Pending Dues</span>
+          <div class="card-icon">◷</div>
+        </div>
+        <div class="number">₹8,500</div>
+        <div class="note">Sample outstanding amount</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Collection Overview</h3>
+            <p class="panel-sub">Illustrative monthly collection data</p>
+          </div>
+          <select><option>Last 6 months</option></select>
+        </div>
+        <div class="chart">
+          <div class="bar-wrap"><div class="bar" style="height:40%"></div><span class="bar-label">Jul</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:60%"></div><span class="bar-label">Aug</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:48%"></div><span class="bar-label">Sep</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:75%"></div><span class="bar-label">Oct</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:65%"></div><span class="bar-label">Nov</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:90%"></div><span class="bar-label">Dec</span></div>
         </div>
       </div>
-      <div class="panel"><div class="panel-head"><div><h2>Recent Households</h2><div class="sub">Example registered families</div></div><button class="btn light small" data-go="households">View all</button></div>
-        <div class="table-wrap"><table><thead><tr><th>HOUSE / FAMILY</th><th>CONTACT</th><th>MEMBERS</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div>
-      </div>
-    </div>
-    <div>
-      <div class="panel"><div class="panel-head"><div><h2>Recent Announcements</h2><div class="sub">Community updates</div></div><button class="btn light small" data-go="announcements">View all</button></div>
-        <div class="announcement"><div class="ann-icon">📢</div><div><b>Important Mahallu Notice</b><p>Please pay attention to the latest community announcement.</p><span class="tag">URGENT · SAMPLE</span></div></div>
-        <div class="announcement"><div class="ann-icon">📅</div><div><b>Monthly Fee Reminder</b><p>Monthly contribution reminder for registered households.</p><span class="tag green">GENERAL · SAMPLE</span></div></div>
-      </div>
-      <div class="panel"><div class="panel-head"><div><h2>Payment Summary</h2><div class="sub">Illustrative monthly overview</div></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin:15px 0 8px"><span>Collection progress</span><b>80%</b></div><div style="height:9px;background:#edf2ee;border-radius:20px;overflow:hidden"><div style="height:100%;width:80%;background:#138052;border-radius:20px"></div></div>
-        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--muted)"><span>Collected: ₹72,000</span><span>Target: ₹90,000</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="page" id="households">
-  <h1 class="page-title">Household Database</h1><p class="page-desc">View and manage sample household records.</p>
-  <div class="toolbar"><input class="search" id="houseSearch" placeholder="Search house number, family or phone..."><button class="btn" id="addHouse">＋ Add Household</button></div>
-  <div class="panel"><div class="table-wrap"><table><thead><tr><th>HOUSE ID</th><th>FAMILY / HOUSEHOLDER</th><th>PHONE</th><th>MEMBERS</th><th>MONTHLY FEE</th></tr></thead><tbody id="houseRows"></tbody></table></div></div>
-</section>
-<section class="page" id="payments">
-  <h1 class="page-title">Monthly Fee Management</h1><p class="page-desc">Illustrative payment tracking for the current month.</p>
-  <div class="notice">Demo only: payment status changes are temporary and are not connected to a real accounting database.</div>
-  <div class="toolbar"><input class="search" id="paymentSearch" placeholder="Search household..."><button class="btn outline" onclick="alert('Demo report: connect the database in the full version.')">Export report</button></div>
-  <div class="panel"><div class="table-wrap"><table><thead><tr><th>HOUSE ID</th><th>FAMILY</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
-</section>
-<section class="page" id="announcements">
-  <h1 class="page-title">Announcements & Alerts</h1><p class="page-desc">Prepare notices for Mahallu members.</p>
-  <div class="notice">This demo can prepare a message, but it does not broadcast to WhatsApp. Real bulk messaging requires an approved WhatsApp Business Platform integration and recipient opt-in.</div>
-  <div class="panel"><div class="panel-head"><div><h2>Create announcement</h2><div class="sub">Draft a notice for your community</div></div></div>
-    <div class="field"><label>Announcement title</label><input id="annTitle" placeholder="e.g. Important Mahallu Notice"></div>
-    <div class="field"><label>Message</label><textarea id="annMessage" placeholder="Type your announcement here..."></textarea></div>
-    <div class="field"><label>Type</label><select id="annType"><option>General information</option><option>Urgent notice</option><option>Monthly fee reminder</option><option>Funeral information</option></select></div>
-    <button class="btn" id="previewAnn">Preview announcement</button>
-  </div>
-  <div class="panel"><h2>Announcement preview</h2><div id="annPreview" class="empty-note">Your message preview will appear here.</div><button class="btn light small" id="copyAnn">Copy message</button></div>
-</section>
-<section class="page" id="reports">
-  <h1 class="page-title">Reports</h1><p class="page-desc">A sample overview of Mahallu records and collections.</p>
-  <div class="stats"><div class="stat"><div class="stat-top">Sample houses</div><strong>450</strong><small>Illustrative total</small></div><div class="stat"><div class="stat-top">Paid households</div><strong>360</strong><small>Illustrative total</small></div><div class="stat"><div class="stat-top">Pending households</div><strong>90</strong><small>Illustrative total</small></div><div class="stat"><div class="stat-top">Collection rate</div><strong>80%</strong><small>Illustrative rate</small></div></div>
-  <div class="panel"><h2>Monthly collection overview</h2><p class="sub">Sample figures only — replace with verified database records in the production system.</p><div style="padding:25px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>Collected amount</span><b>₹72,000</b></div><div style="height:12px;background:#edf2ee;border-radius:20px;margin:10px 0 20px;overflow:hidden"><div style="height:100%;width:80%;background:#0b7650"></div></div><div style="display:flex;justify-content:space-between;font-size:12px"><span>Pending amount</span><b>₹18,000</b></div><div style="height:12px;background:#edf2ee;border-radius:20px;margin:10px 0;overflow:hidden"><div style="height:100%;width:20%;background:#d5a14c"></div></div></div></div>
-</section>
-<section class="page" id="settings">
-  <h1 class="page-title">Settings</h1><p class="page-desc">Demo configuration and project information.</p>
-  <div class="panel"><h2>Mahallu details</h2><div class="field" style="margin-top:16px"><label>Mahallu name</label><input value="Your Mahallu Name (Demo)" id="mahalluName"></div><div class="field"><label>System language</label><select><option>English</option><option>Malayalam (to be added)</option><option>English + Malayalam (to be added)</option></select></div><button class="btn" onclick="alert('Demo only. Settings are not saved.')">Save settings</button></div>
-  <div class="panel"><h2>About this demo</h2><p class="sub" style="line-height:1.8">This is a front-end demonstration. It has no real authentication, database, payment processing or WhatsApp connection. A production system must add secure login, database permissions, backups, audit logs and privacy controls before real household information is entered.</p></div>
-</section>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Quick Actions</h3>
+            <p class="panel-sub">Frequently used operations</p>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button class="action" onclick="alert('Household module will be developed next.')"><span>＋</span>Add Household</button>
+          <button class="action" onclick="alert('Member module will be developed next.')"><span>♙</span>Add Member</button>
+          <button class="action" onclick="alert('Collection module will be developed next.')"><span>₹</span>Record Payment</button>
+          <button class="action" onclick="alert('Announcement module will be developed next.')"><span>◉</span>Announcement</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Recent Transactions</h3>
+          <p class="panel-sub">Illustrative payment records</p>
+        </div>
+        <span class="panel-sub">Demo data</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>HOUSEHOLD</th>
+              <th>REFERENCE</th>
+              <th>AMOUNT</th>
+              <th>DATE</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Household 001</td>
+              <td>PAY-001</td>
+              <td>₹500</td>
+              <td>10 Dec 2026</td>
+              <td><span class="status paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td>Household 002</td>
+              <td>PAY-002</td>
+              <td>₹500</td>
+              <td>09 Dec 2026</td>
+              <td><span class="status paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td>Household 003</td>
+              <td>PAY-003</td>
+              <td>₹500</td>
+              <td>08 Dec 2026</td>
+              <td><span class="status pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Mahallu Digital Management System · Prototype v1.0</footer>
 </div>
-</main>
 </div>
 
-<div class="modal-bg" id="houseModal"><div class="modal">
-  <h2>Add a demo household</h2><p>Temporary sample entry for demonstrating the interface.</p>
-  <div class="form-grid">
-    <div class="field"><label>House ID</label><input id="newId" placeholder="e.g. H-006"></div>
-    <div class="field"><label>Family name</label><input id="newFamily" placeholder="Family name"></div>
-    <div class="field"><label>Householder</label><input id="newHead" placeholder="Full name"></div>
-    <div class="field"><label>Phone number</label><input id="newPhone" placeholder="Mobile number"></div>
-    <div class="field"><label>Members</label><input id="newMembers" type="number" min="1" value="4"></div>
-    <div class="field"><label>Monthly fee (₹)</label><input id="newFee" type="number" min="0" value="200"></div>
-  </div>
-  <div class="modal-actions"><button class="btn outline" id="cancelHouse">Cancel</button><button class="btn" id="saveHouse">Add household</button></div>
-</div></div>
 <script>
-const households=[
- {id:"H-001",family:"Rahman Family",head:"Abdul Rahman",phone:"98XXXXXX01",members:5,fee:200,paid:true},
- {id:"H-002",family:"Basheer Family",head:"M. Basheer",phone:"98XXXXXX02",members:4,fee:200,paid:false},
- {id:"H-003",family:"Hameed Family",head:"A. Hameed",phone:"98XXXXXX03",members:6,fee:200,paid:true},
- {id:"H-004",family:"Usman Family",head:"K. Usman",phone:"98XXXXXX04",members:3,fee:200,paid:false},
- {id:"H-005",family:"Sulaiman Family",head:"P. Sulaiman",phone:"98XXXXXX05",members:5,fee:200,paid:true}
-];
-const $=id=>document.getElementById(id);
-$("today").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
-function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").textContent=({dashboard:"Dashboard",households:"Household Database",payments:"Monthly Fees",announcements:"Announcements",reports:"Reports",settings:"Settings"})[page]||"Dashboard";window.scrollTo(0,0)}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("cli
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("en-IN", {
+    day:"numeric", month:"long", year:"numeric"
+  });
+</script>
+</body>
+        </html>
+  
